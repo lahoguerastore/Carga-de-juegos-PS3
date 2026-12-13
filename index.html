@@ -273,8 +273,188 @@
     outline: none;
     margin-bottom: 14px;
   }
+  .ps3-search::placeholder {
+    color: #4c6f8f;
+  }
+  .ps3-search:focus {
+    border-color: #19a955;
+    background: #ffffff;
+  }
 
-  /* Barra inferior fija (mismo gris que la barra superior) */
+  /* Grilla de 2 columnas en celular alineadas */
+  .ps3-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    align-items: stretch;
+  }
+  @media (min-width: 600px) {
+    .ps3-grid {
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 14px;
+    }
+  }
+
+  .ps3-card {
+    background: #e6f5ff;
+    border: 2px solid #8ec6f0;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    cursor: pointer;
+    transition: 0.15s;
+    user-select: none;
+    box-shadow: 0 2px 6px rgba(15, 41, 66, 0.08);
+  }
+  .ps3-card.selected {
+    border-color: #19a955;
+    background: #d8f7e5;
+  }
+
+  /* Recuadro de portada 260 x 300 */
+  .ps3-cover-box {
+    width: 100%;
+    aspect-ratio: 260 / 300;
+    background: #b7def9;
+    border-bottom: 1px solid #8ec6f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .ps3-cover-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .ps3-cover-placeholder {
+    font-size: 11px;
+    font-weight: 600;
+    color: #285175;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 6px;
+    text-align: center;
+  }
+
+  .ps3-card-body {
+    padding: 9px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+    gap: 7px;
+    text-align: center;
+  }
+  .ps3-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #0f2942;
+    word-break: break-word;
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ps3-btn-trailer {
+    width: 100%;
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px solid #d92b2b;
+    font-weight: bold;
+    font-size: 11.5px;
+    cursor: pointer;
+    background: rgba(217, 43, 43, 0.12);
+    color: #b81d1d;
+  }
+  .ps3-btn-trailer:hover {
+    background: rgba(217, 43, 43, 0.22);
+  }
+  .ps3-btn-add {
+    width: 100%;
+    padding: 8px 6px;
+    border-radius: 6px;
+    border: none;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    background: #8ec6f0;
+    color: #0f2942;
+    margin-top: auto;
+  }
+  .ps3-card.selected .ps3-btn-add {
+    background: #19a955;
+    color: #ffffff;
+  }
+
+  /* Ventana modal para YouTube Short */
+  .ps3-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(10, 28, 46, 0.86);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .ps3-modal-backdrop.open {
+    display: flex;
+  }
+  .ps3-modal-box {
+    width: 100%;
+    max-width: 680px;
+    background: #dff2ff;
+    border: 1px solid #7ab8e6;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ps3-modal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ps3-modal-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #0f2942;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ps3-modal-close {
+    background: #9bcdf2;
+    color: #0f2942;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .ps3-modal-player {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    max-height: 75vh;
+    background: #000000;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .ps3-modal-player iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  /* Barra inferior fija de pedido */
   .ps3-cart-bar {
     position: fixed;
     bottom: 0;
@@ -289,5 +469,288 @@
     align-items: center;
     gap: 10px;
   }
+  .ps3-cart-count {
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+  .ps3-cart-count strong {
+    color: #25D366;
+    font-size: 16px;
+  }
+  .ps3-btn-send {
+    background: #25D366;
+    color: #000000;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ps3-btn-send:disabled {
+    background: #474d57;
+    color: #9aa2b1;
+    cursor: not-allowed;
+  }
 </style>
 </head>
+<body>
+
+  <!-- Barra superior -->
+  <nav class="top-nav">
+    <div class="top-nav-left">
+      <img src="portadas/logo.png" alt="La Hoguera Store" class="store-logo"
+           onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='logo.png';}else{this.style.display='none';}">
+      <span class="store-nav-title">LA HOGUERA STORE</span>
+    </div>
+    <button type="button" class="top-search-btn" onclick="document.getElementById('ps3SearchInput').focus()" aria-label="Buscar">🔍</button>
+  </nav>
+
+  <!-- Banner superior -->
+  <header class="hero-banner">
+    <h1>Listado PS3</h1>
+  </header>
+
+  <!-- Info de LA HOGUERA STORE -->
+  <section class="store-info">
+    <h2 class="store-heading">LA HOGUERA STORE: 🎮</h2>
+    <p class="store-desc">✔️ Realizamos carga de juegos de PS3 (ISO / Carpeta / PKG / HEN)</p>
+    <p class="store-contact-line">
+      Contactos click en <a href="https://wa.me/595976348162" target="_blank">WhatsApp: 0976348162</a>
+    </p>
+
+    <!-- Íconos sociales -->
+    <div class="social-row">
+      <a class="social-btn social-wa" href="https://wa.me/595976348162" target="_blank" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"/></svg>
+      </a>
+      <a class="social-btn social-fb" href="https://www.facebook.com/share/1EzJ3iQHWX/" target="_blank" aria-label="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.174 2.097 15.943 2 14.643 2C11.928 2 10 3.657 10 6.7V9.5H7V13.5H10V22H14V13.5Z"/></svg>
+      </a>
+      <a class="social-btn social-ig" href="https://www.instagram.com/la_hoguera_store?igsh=enQ5bjh1ZDNxemJh&igsi=enQ5bjh1ZDNxemJh" target="_blank" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2A5.8 5.8 0 0 1 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2M7.6 4A3.6 3.6 0 0 0 4 7.6V16.4C4 18.39 5.61 20 7.6 20H16.4A3.6 3.6 0 0 0 20 16.4V7.6C20 5.61 18.39 4 16.4 4H7.6M17.25 5.5A1.25 1.25 0 0 1 18.5 6.75A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75A1.25 1.25 0 0 1 17.25 5.5M12 7A5 5 0 0 1 17 12A5 5 0 0 1 12 17A5 5 0 0 1 7 12A5 5 0 0 1 12 7M12 9A3 3 0 0 0 9 12A3 3 0 0 0 12 15A3 3 0 0 0 15 12A3 3 0 0 0 12 9Z"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Catálogo y Buscador -->
+  <main class="section-wrap">
+    <h2 class="section-title">Destacados</h2>
+
+    <div class="ps3-carrusel-contenedor">
+      <div class="ps3-carrusel-track">
+        <!-- GRUPO 1: Reemplazá las URLs por tus portadas destacadas de PS3 -->
+        <div class="ps3-carrusel-item"><img src="portadas/01.jpg" alt="Destacado 1" onerror="this.style.display='none'"></div>
+        <div class="ps3-carrusel-item"><img src="portadas/02.jpg" alt="Destacado 2" onerror="this.style.display='none'"></div>
+        <div class="ps3-carrusel-item"><img src="portadas/03.jpg" alt="Destacado 3" onerror="this.style.display='none'"></div>
+        <div class="ps3-carrusel-item"><img src="portadas/04.jpg" alt="Destacado 4" onerror="this.style.display='none'"></div>
+        <div class="ps3-carrusel-item"><img src="portadas/05.jpg" alt="Destacado 5" onerror="this.style.display='none'"></div>
+        <div class="ps3-carrusel-item"><img src="portadas/06.jpg" alt="Destacado 6" onerror="this.style.display='none'"></div>
+
+        <!-- GRUPO 2: Primera copia exacta -->
+        <div class="ps3-carrusel-item"><img src="portadas/01.jpg" alt="Destacado 1" onerror="this.style.display='none'"></div>
+        <div class="ps3-carrusel-item"><img src="portadas/02.jpg" alt="Destacado 2" onerror="this.style.display='none'"></div>
+        <div class="ps3-carrusel-item"><img src="portadas/03.jpg" alt="Destacado 3" onerror="this.style.display='none'"></div>
+        <div class="ps3-carrusel-item"><img src="portadas/04.jpg" alt="Destacado 4" onerror="this.style.display='none'"></div>
+        <div class="ps3-carrusel-item"><img src="portadas/05.jpg" alt="Destacado 5" onerror="this.style.display='none'"></div>
+        <div class="ps3-carrusel-item"><img src="portadas/06.jpg" alt="Destacado 6" onerror="this.style.display='none'"></div>
+
+        <!-- GRUPO 3: Segunda copia exacta -->
+        <div class="ps3-carrusel-item"><img src="portadas/01.jpg" alt="Destacado 1" onerror="this.style.display='none'"></div>
+        <div class="ps3-carrusel-item"><img src="portadas/02.jpg" alt="Destacado 2" onerror="this.style.display='none'"></div>
+        <div class="ps3-carrusel-item"><img src="portadas/03.jpg" alt="Destacado 3" onerror="this.style.display='none'"></div>
+        <div class="ps3-carrusel-item"><img src="portadas/04.jpg" alt="Destacado 4" onerror="this.style.display='none'"></div>
+        <div class="ps3-carrusel-item"><img src="portadas/05.jpg" alt="Destacado 5" onerror="this.style.display='none'"></div>
+        <div class="ps3-carrusel-item"><img src="portadas/06.jpg" alt="Destacado 6" onerror="this.style.display='none'"></div>
+      </div>
+    </div>
+
+    <h3 class="catalog-subtitle">Listado completo</h3>
+    <div class="ps3-genres" id="ps3GenresBar" aria-label="Filtrar por género"></div>
+    <input type="text" id="ps3SearchInput" class="ps3-search" placeholder="🔍 Buscar juego en el catálogo PS3 (ej: GTA V, God of War, Mortal Kombat)...">
+    <div class="ps3-grid" id="ps3GamesGrid"></div>
+  </main>
+
+  <!-- Modal YouTube Short -->
+  <div class="ps3-modal-backdrop" id="ps3ShortModal">
+    <div class="ps3-modal-box">
+      <div class="ps3-modal-top">
+        <span class="ps3-modal-title" id="ps3ModalTitle">Tráiler</span>
+        <button type="button" class="ps3-modal-close" id="ps3ModalClose">✕ Cerrar</button>
+      </div>
+      <div class="ps3-modal-player" id="ps3ModalPlayer"></div>
+    </div>
+  </div>
+
+  <!-- Barra inferior fija -->
+  <div class="ps3-cart-bar">
+    <div class="ps3-cart-count">Añadidos: <strong id="ps3Count">0</strong></div>
+    <button type="button" class="ps3-btn-send" id="ps3SendBtn" disabled>Enviar a WhatsApp</button>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "595976348162";
+
+    const GENEROS = [
+      "Todos",
+      "Infantiles",
+      "Carreras",
+      "Deportes",
+      "Multijugador",
+      "Acción / Aventura",
+      "Lucha / Peleas",
+      "Terror / Survival Horror",
+      "Mod / Parches"
+    ];
+
+    // Lista vacía lista para que agregues tus juegos de PlayStation 3
+    const JUEGOS = [
+      // Ejemplo:
+      // { nombre: "God of War III", short: "", generos: ["Acción / Aventura"] },
+    ];
+
+    let generoActual = "Todos";
+    const seleccionados = new Set();
+    const genresBar = document.getElementById("ps3GenresBar");
+    const grid = document.getElementById("ps3GamesGrid");
+    const searchInput = document.getElementById("ps3SearchInput");
+    const countEl = document.getElementById("ps3Count");
+    const sendBtn = document.getElementById("ps3SendBtn");
+
+    const shortModal = document.getElementById("ps3ShortModal");
+    const modalTitle = document.getElementById("ps3ModalTitle");
+    const modalPlayer = document.getElementById("ps3ModalPlayer");
+    const modalClose = document.getElementById("ps3ModalClose");
+
+    function normalizarJuego(item) {
+      if (typeof item === "string") {
+        return { nombre: item, short: "", generos: [] };
+      }
+      return {
+        nombre: item.nombre || "",
+        short: item.short || "",
+        generos: Array.isArray(item.generos) ? item.generos : []
+      };
+    }
+
+    function renderizarGeneros() {
+      genresBar.innerHTML = "";
+      GENEROS.forEach(genero => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ps3-genre-btn" + (genero === generoActual ? " active" : "");
+        btn.textContent = genero;
+        btn.onclick = () => {
+          generoActual = genero;
+          renderizarGeneros();
+          renderizar(searchInput.value);
+        };
+        genresBar.appendChild(btn);
+      });
+    }
+
+    function obtenerIdYouTube(url) {
+      if (!url) return "";
+      const match = url.match(/(?:shorts\/|v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{6,})/);
+      return match ? match[1] : "";
+    }
+
+    function abrirShort(titulo, urlShort) {
+      const id = obtenerIdYouTube(urlShort);
+      if (!id) return;
+      modalTitle.textContent = titulo;
+      modalPlayer.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+      shortModal.classList.add("open");
+    }
+
+    function cerrarShort() {
+      shortModal.classList.remove("open");
+      modalPlayer.innerHTML = "";
+    }
+
+    modalClose.addEventListener("click", cerrarShort);
+    shortModal.addEventListener("click", (e) => {
+      if (e.target === shortModal) cerrarShort();
+    });
+
+    function capitalizarPalabras(texto) {
+      return texto.replace(/\b\w/g, l => l.toUpperCase());
+    }
+
+    function renderizar(filtro = "") {
+      const texto = filtro.toLowerCase().trim();
+      grid.innerHTML = "";
+
+      const filtrados = JUEGOS
+        .map(normalizarJuego)
+        .filter(juego => {
+          const coincideTexto = juego.nombre.toLowerCase().includes(texto);
+          const coincideGenero = generoActual === "Todos" || juego.generos.includes(generoActual);
+          return coincideTexto && coincideGenero;
+        });
+
+      filtrados.forEach(juego => {
+        const { nombre, short } = juego;
+        const tieneShort = Boolean(obtenerIdYouTube(short));
+        const estaElegido = seleccionados.has(nombre);
+        const card = document.createElement("div");
+        card.className = "ps3-card" + (estaElegido ? " selected" : "");
+
+        const rutaExacta = `portadas/${encodeURIComponent(nombre)}.jpg`;
+        const rutaCapitalizada = `portadas/${encodeURIComponent(capitalizarPalabras(nombre))}.jpg`;
+
+        card.innerHTML = `
+          <div class="ps3-cover-box">
+            <img src="${rutaExacta}" alt="${nombre}" loading="lazy"
+                 onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='${rutaCapitalizada}';}else{this.parentElement.innerHTML='<span class=\\'ps3-cover-placeholder\\'>260 × 300<br>Sin portada</span>';}">
+          </div>
+          <div class="ps3-card-body">
+            <div class="ps3-card-title">${nombre}</div>
+            ${tieneShort ? `<button type="button" class="ps3-btn-trailer">▶ Short</button>` : ""}
+            <button type="button" class="ps3-btn-add">${estaElegido ? "✓ Añadido" : "+ Añadir"}</button>
+          </div>
+        `;
+
+        const trailerBtn = card.querySelector(".ps3-btn-trailer");
+        if (trailerBtn) {
+          trailerBtn.onclick = (e) => {
+            e.stopPropagation();
+            abrirShort(nombre, short);
+          };
+        }
+
+        card.onclick = () => {
+          if (seleccionados.has(nombre)) {
+            seleccionados.delete(nombre);
+          } else {
+            seleccionados.add(nombre);
+          }
+          actualizarBarra();
+          renderizar(searchInput.value);
+        };
+
+        grid.appendChild(card);
+      });
+    }
+
+    function actualizarBarra() {
+      countEl.textContent = seleccionados.size;
+      sendBtn.disabled = seleccionados.size === 0;
+    }
+
+    searchInput.addEventListener("input", (e) => renderizar(e.target.value));
+
+    sendBtn.addEventListener("click", () => {
+      const lista = Array.from(seleccionados).map((nombre, idx) => `${idx + 1}. ${nombre}`).join("\n");
+      const mensaje = `Hola! Quiero pedir carga de PS3 con estos juegos:\n\n${lista}`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, "_blank");
+    });
+
+    renderizarGeneros();
+    renderizar("");
+  </script>
+</body>
+</html>
