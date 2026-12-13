@@ -68,8 +68,8 @@
     position: relative;
     width: 100%;
     height: 220px;
-    background-color: #6bb9f0;
-    background-image: linear-gradient(rgba(15, 41, 66, 0.35), rgba(15, 41, 66, 0.55)), url('portadas/01.jpg'), url('01.jpg');
+    background-color: #0f2942;
+    background-image: linear-gradient(rgba(11, 20, 38, 0.35), rgba(11, 20, 38, 0.60)), url('portadas/01.jpg'), url('01.jpg');
     background-size: cover;
     background-position: center;
     display: flex;
@@ -105,15 +105,13 @@
     color: #e6f2ff;
     margin-bottom: 14px;
   }
-  .store-contact-line {
-    font-size: 15px;
-    color: #e6f2ff;
-    margin-bottom: 20px;
-  }
-  .store-contact-line a {
-    color: #7cc4fa;
-    text-decoration: underline;
-    font-weight: 600;
+  .social-heading {
+    text-align: center;
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.4px;
+    margin: 8px 0 12px 0;
   }
 
   /* Botones sociales (WhatsApp, Facebook, Instagram) */
@@ -133,7 +131,7 @@
     justify-content: center;
     text-decoration: none;
     transition: transform 0.15s;
-    box-shadow: 0 3px 8px rgba(15, 41, 66, 0.25);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
   }
   .social-btn:active {
     transform: scale(0.94);
@@ -224,7 +222,7 @@
     }
   }
 
-  /* Filtro por géneros */
+  /* Filtro por géneros (píldoras) */
   .ps3-genres {
     display: flex;
     gap: 8px;
@@ -244,41 +242,41 @@
     flex-shrink: 0;
     padding: 8px 13px;
     border-radius: 20px;
-    border: 1px solid #7ab8e6;
-    background: #e3f3ff;
-    color: #0f2942;
+    border: 1px solid #1e3a66;
+    background: #10203a;
+    color: #e2ecff;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
     transition: 0.15s;
   }
   .ps3-genre-btn:hover {
-    border-color: #3d94d4;
-    background: #d5ecff;
+    border-color: #3b82f6;
+    background: #162b4d;
   }
   .ps3-genre-btn.active {
-    background: #19a955;
+    background: #2563eb;
     color: #ffffff;
-    border-color: #19a955;
+    border-color: #60a5fa;
   }
 
   .ps3-search {
     width: 100%;
     padding: 12px 14px;
     border-radius: 8px;
-    border: 1px solid #7ab8e6;
-    background: #eef8ff;
-    color: #0f2942;
+    border: 1px solid #1e3a66;
+    background: #10203a;
+    color: #ffffff;
     font-size: 16px;
     outline: none;
     margin-bottom: 14px;
   }
   .ps3-search::placeholder {
-    color: #4c6f8f;
+    color: #8ba3c7;
   }
   .ps3-search:focus {
-    border-color: #19a955;
-    background: #ffffff;
+    border-color: #3b82f6;
+    background: #132646;
   }
 
   /* Grilla de 2 columnas en celular alineadas */
@@ -296,8 +294,8 @@
   }
 
   .ps3-card {
-    background: #e6f5ff;
-    border: 2px solid #8ec6f0;
+    background: #10203a;
+    border: 2px solid #1e3a66;
     border-radius: 8px;
     overflow: hidden;
     display: flex;
@@ -306,19 +304,20 @@
     cursor: pointer;
     transition: 0.15s;
     user-select: none;
-    box-shadow: 0 2px 6px rgba(15, 41, 66, 0.08);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
   }
   .ps3-card.selected {
-    border-color: #19a955;
-    background: #d8f7e5;
+    border-color: #3b82f6;
+    background: #142b52;
+    box-shadow: 0 0 0 1px #3b82f6, 0 4px 14px rgba(37, 99, 235, 0.35);
   }
 
   /* Recuadro de portada 260 x 300 */
   .ps3-cover-box {
     width: 100%;
     aspect-ratio: 260 / 300;
-    background: #b7def9;
-    border-bottom: 1px solid #8ec6f0;
+    background: #0d1a30;
+    border-bottom: 1px solid #1e3a66;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -334,7 +333,7 @@
   .ps3-cover-placeholder {
     font-size: 11px;
     font-weight: 600;
-    color: #285175;
+    color: #8ba3c7;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     padding: 6px;
@@ -354,7 +353,7 @@
     font-size: 13px;
     font-weight: 600;
     line-height: 1.25;
-    color: #0f2942;
+    color: #ffffff;
     word-break: break-word;
     min-height: 32px;
     display: flex;
@@ -365,30 +364,35 @@
     width: 100%;
     padding: 6px;
     border-radius: 6px;
-    border: 1px solid #d92b2b;
+    border: 1px solid #ef4444;
     font-weight: bold;
     font-size: 11.5px;
     cursor: pointer;
-    background: rgba(217, 43, 43, 0.12);
-    color: #b81d1d;
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
   }
   .ps3-btn-trailer:hover {
-    background: rgba(217, 43, 43, 0.22);
+    background: rgba(239, 68, 68, 0.25);
   }
   .ps3-btn-add {
     width: 100%;
     padding: 8px 6px;
     border-radius: 6px;
-    border: none;
+    border: 1px solid #2563eb;
     font-weight: bold;
     font-size: 12px;
     cursor: pointer;
-    background: #8ec6f0;
-    color: #0f2942;
+    background: #2563eb;
+    color: #ffffff;
     margin-top: auto;
+    transition: 0.15s;
+  }
+  .ps3-btn-add:hover {
+    background: #3b82f6;
   }
   .ps3-card.selected .ps3-btn-add {
-    background: #19a955;
+    background: #1d4ed8;
+    border-color: #60a5fa;
     color: #ffffff;
   }
 
@@ -397,7 +401,7 @@
     position: fixed;
     inset: 0;
     z-index: 10000;
-    background: rgba(10, 28, 46, 0.86);
+    background: rgba(6, 12, 24, 0.88);
     display: none;
     align-items: center;
     justify-content: center;
@@ -409,8 +413,8 @@
   .ps3-modal-box {
     width: 100%;
     max-width: 680px;
-    background: #dff2ff;
-    border: 1px solid #7ab8e6;
+    background: #10203a;
+    border: 1px solid #2563eb;
     border-radius: 12px;
     padding: 12px;
     display: flex;
@@ -426,14 +430,14 @@
   .ps3-modal-title {
     font-size: 14px;
     font-weight: bold;
-    color: #0f2942;
+    color: #ffffff;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
   .ps3-modal-close {
-    background: #9bcdf2;
-    color: #0f2942;
+    background: #1e3a66;
+    color: #ffffff;
     border: none;
     border-radius: 6px;
     padding: 6px 10px;
@@ -475,7 +479,7 @@
     color: #ffffff;
   }
   .ps3-cart-count strong {
-    color: #25D366;
+    color: #60a5fa;
     font-size: 16px;
   }
   .ps3-btn-send {
@@ -519,7 +523,7 @@
     <p class="store-desc">✔️ Carga de juegos de PS3 e instalación de HEN con actualización de sistema.</p>
     <p class="store-desc">✔️ Mantenimiento de consola y reparación de controles.</p>
     <p class="store-desc">La carga de juegos se realiza vía HDD interno de la consola, HDD externo o pendrive.</p>
-    <p class="store-contact-line">Síguenos en nuestras redes sociales:</p>
+    <p class="social-heading">Síguenos en nuestras redes sociales:</p>
 
     <!-- Íconos sociales -->
     <div class="social-row">
@@ -605,13 +609,10 @@
       "Mod / Parches"
     ];
 
-    // Lista vacía lista para que agregues tus juegos de PlayStation 3
     const JUEGOS = [
-     {nombre: "ASSASSINS CREED", short: "https://youtube.com/shorts/IhbmVwniq3A?si=RwcLlwwXlAhyyuxF", genero: ["Acción / Aventura"] },
-     {nombre: "ASSASSINS CREED II GOTY", short: "https://youtube.com/shorts/uV9ASrm-gLA?si=OK7gPf1sESA9iY9E", genero: ["Acción / Aventura"] },
-     {nombre: "ASSASSINS CREED III", short: "ASSASSINS CREED III", genero: ["Acción / Aventura"] },
-      // Ejemplo:
-      // { nombre: "God of War III", short: "", generos: ["Acción / Aventura"] },
+      { nombre: "ASSASSINS CREED", short: "https://youtube.com/shorts/IhbmVwniq3A?si=RwcLlwwXlAhyyuxF", generos: ["Acción / Aventura"] },
+      { nombre: "ASSASSINS CREED II GOTY", short: "https://youtube.com/shorts/uV9ASrm-gLA?si=OK7gPf1sESA9iY9E", generos: ["Acción / Aventura"] },
+      { nombre: "ASSASSINS CREED III", short: "", generos: ["Acción / Aventura"] },
     ];
 
     let generoActual = "Todos";
