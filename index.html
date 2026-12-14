@@ -182,10 +182,11 @@
     box-sizing: border-box;
   }
   .ps3-carrusel-track {
-    display: inline-flex;
-    gap: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
     width: max-content;
-    animation: ps3Scroll 20s linear infinite;
+    animation: ps3Scroll 24s linear infinite;
   }
   @media (hover: hover) {
     .ps3-carrusel-track:hover {
@@ -193,24 +194,46 @@
     }
   }
   .ps3-carrusel-item {
-    width: 130px;
-    height: 150px;
+    width: 112px;
     flex-shrink: 0;
-    border-radius: 8px;
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
     background: transparent;
   }
-  .ps3-carrusel-item img {
+  .ps3-carrusel-cover {
+    width: 100%;
+    aspect-ratio: 260 / 300;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #10203a;
+    border: 1px solid #1e3a66;
+  }
+  .ps3-carrusel-cover img {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
     display: block;
-    background: transparent;
+  }
+  .ps3-carrusel-title {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #e6f2ff;
+    text-align: center;
+    word-break: break-word;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   @media (min-width: 768px) {
     .ps3-carrusel-item {
-      width: 156px;
-      height: 180px;
+      width: 150px;
+    }
+    .ps3-carrusel-title {
+      font-size: 12px;
     }
   }
   @keyframes ps3Scroll {
@@ -543,31 +566,121 @@
   <main class="section-wrap">
     <h2 class="section-title">Destacados</h2>
 
-       <div class="ps3-carrusel-contenedor">
+    <div class="ps3-carrusel-contenedor">
       <div class="ps3-carrusel-track">
-        <!-- GRUPO 1: Nombres exactos según tu subida en portadas/ -->
-        <div class="ps3-carrusel-item"><img src="portadas/GOD%20OF%20WAR%20III.jpg" alt="GOD OF WAR III" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="ps3-carrusel-item"><img src="portadas/GTA%20V.jpg" alt="GTA V" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="ps3-carrusel-item"><img src="portadas/MORTAL%20KOMBAT%20KOMPLETE%20EDITION%20%5BESPA%C3%91OL%20LATINO%5D.jpg" alt="MORTAL KOMBAT KOMPLETE EDITION [ESPAÑOL LATINO]" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="ps3-carrusel-item"><img src="portadas/eFOOTBALL%202026.jpg" alt="eFOOTBALL 2026" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="ps3-carrusel-item"><img src="portadas/RESIDENT%20EVIL%204%20HD%20%5BESPA%C3%91OL%20LATINO%5D.jpg" alt="RESIDENT EVIL 4 HD [ESPAÑOL LATINO]" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="ps3-carrusel-item"><img src="portadas/THE%20LAST%20OF%20US.jpg" alt="THE LAST OF US" loading="lazy" onerror="this.style.display='none'"></div>
+        <!-- GRUPO 1 -->
+        <div class="ps3-carrusel-item">
+          <div class="ps3-carrusel-cover">
+            <img src="portadas/GOD%20OF%20WAR%20III.jpg" alt="GOD OF WAR III" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <span class="ps3-carrusel-title">GOD OF WAR III</span>
+        </div>
+        <div class="ps3-carrusel-item">
+          <div class="ps3-carrusel-cover">
+            <img src="portadas/GTA%20V.jpg" alt="GTA V" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <span class="ps3-carrusel-title">GTA V</span>
+        </div>
+        <div class="ps3-carrusel-item">
+          <div class="ps3-carrusel-cover">
+            <img src="portadas/MORTAL%20KOMBAT%20KOMPLETE%20EDITION%20%5BESPA%C3%91OL%20LATINO%5D.jpg" alt="MORTAL KOMBAT KOMPLETE EDITION [ESPAÑOL LATINO]" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <span class="ps3-carrusel-title">MORTAL KOMBAT KOMPLETE EDITION [ESPAÑOL LATINO]</span>
+        </div>
+        <div class="ps3-carrusel-item">
+          <div class="ps3-carrusel-cover">
+            <img src="portadas/eFOOTBALL%202026.jpg" alt="eFOOTBALL 2026" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <span class="ps3-carrusel-title">eFOOTBALL 2026</span>
+        </div>
+        <div class="ps3-carrusel-item">
+          <div class="ps3-carrusel-cover">
+            <img src="portadas/RESIDENT%20EVIL%204%20HD%20%5BESPA%C3%91OL%20LATINO%5D.jpg" alt="RESIDENT EVIL 4 HD [ESPAÑOL LATINO]" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <span class="ps3-carrusel-title">RESIDENT EVIL 4 HD [ESPAÑOL LATINO]</span>
+        </div>
+        <div class="ps3-carrusel-item">
+          <div class="ps3-carrusel-cover">
+            <img src="portadas/THE%20LAST%20OF%20US.jpg" alt="THE LAST OF US" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <span class="ps3-carrusel-title">THE LAST OF US</span>
+        </div>
 
         <!-- GRUPO 2: Primera copia exacta -->
-        <div class="ps3-carrusel-item"><img src="portadas/GOD%20OF%20WAR%20III.jpg" alt="GOD OF WAR III" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="ps3-carrusel-item"><img src="portadas/GTA%20V.jpg" alt="GTA V" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="ps3-carrusel-item"><img src="portadas/MORTAL%20KOMBAT%20KOMPLETE%20EDITION%20%5BESPA%C3%91OL%20LATINO%5D.jpg" alt="MORTAL KOMBAT KOMPLETE EDITION [ESPAÑOL LATINO]" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="ps3-carrusel-item"><img src="portadas/eFOOTBALL%202026.jpg" alt="eFOOTBALL 2026" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="ps3-carrusel-item"><img src="portadas/RESIDENT%20EVIL%204%20HD%20%5BESPA%C3%91OL%20LATINO%5D.jpg" alt="RESIDENT EVIL 4 HD [ESPAÑOL LATINO]" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="ps3-carrusel-item"><img src="portadas/THE%20LAST%20OF%20US.jpg" alt="THE LAST OF US" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="ps3-carrusel-item">
+          <div class="ps3-carrusel-cover">
+            <img src="portadas/GOD%20OF%20WAR%20III.jpg" alt="GOD OF WAR III" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <span class="ps3-carrusel-title">GOD OF WAR III</span>
+        </div>
+        <div class="ps3-carrusel-item">
+          <div class="ps3-carrusel-cover">
+            <img src="portadas/GTA%20V.jpg" alt="GTA V" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <span class="ps3-carrusel-title">GTA V</span>
+        </div>
+        <div class="ps3-carrusel-item">
+          <div class="ps3-carrusel-cover">
+            <img src="portadas/MORTAL%20KOMBAT%20KOMPLETE%20EDITION%20%5BESPA%C3%91OL%20LATINO%5D.jpg" alt="MORTAL KOMBAT KOMPLETE EDITION [ESPAÑOL LATINO]" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <span class="ps3-carrusel-title">MORTAL KOMBAT KOMPLETE EDITION [ESPAÑOL LATINO]</span>
+        </div>
+        <div class="ps3-carrusel-item">
+          <div class="ps3-carrusel-cover">
+            <img src="portadas/eFOOTBALL%202026.jpg" alt="eFOOTBALL 2026" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <span class="ps3-carrusel-title">eFOOTBALL 2026</span>
+        </div>
+        <div class="ps3-carrusel-item">
+          <div class="ps3-carrusel-cover">
+            <img src="portadas/RESIDENT%20EVIL%204%20HD%20%5BESPA%C3%91OL%20LATINO%5D.jpg" alt="RESIDENT EVIL 4 HD [ESPAÑOL LATINO]" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <span class="ps3-carrusel-title">RESIDENT EVIL 4 HD [ESPAÑOL LATINO]</span>
+        </div>
+        <div class="ps3-carrusel-item">
+          <div class="ps3-carrusel-cover">
+            <img src="portadas/THE%20LAST%20OF%20US.jpg" alt="THE LAST OF US" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <span class="ps3-carrusel-title">THE LAST OF US</span>
+        </div>
 
         <!-- GRUPO 3: Segunda copia exacta -->
-        <div class="ps3-carrusel-item"><img src="portadas/GOD%20OF%20WAR%20III.jpg" alt="GOD OF WAR III" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="ps3-carrusel-item"><img src="portadas/GTA%20V.jpg" alt="GTA V" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="ps3-carrusel-item"><img src="portadas/MORTAL%20KOMBAT%20KOMPLETE%20EDITION%20%5BESPA%C3%91OL%20LATINO%5D.jpg" alt="MORTAL KOMBAT KOMPLETE EDITION [ESPAÑOL LATINO]" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="ps3-carrusel-item"><img src="portadas/eFOOTBALL%202026.jpg" alt="EFOOTBALL 2026" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="ps3-carrusel-item"><img src="portadas/RESIDENT%20EVIL%204%20HD%20%5BESPA%C3%91OL%20LATINO%5D.jpg" alt="RESIDENT EVIL 4 HD [ESPAÑOL LATINO]" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="ps3-carrusel-item"><img src="portadas/THE%20LAST%20OF%20US.jpg" alt="THE LAST OF US" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="ps3-carrusel-item">
+          <div class="ps3-carrusel-cover">
+            <img src="portadas/GOD%20OF%20WAR%20III.jpg" alt="GOD OF WAR III" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <span class="ps3-carrusel-title">GOD OF WAR III</span>
+        </div>
+        <div class="ps3-carrusel-item">
+          <div class="ps3-carrusel-cover">
+            <img src="portadas/GTA%20V.jpg" alt="GTA V" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <span class="ps3-carrusel-title">GTA V</span>
+        </div>
+        <div class="ps3-carrusel-item">
+          <div class="ps3-carrusel-cover">
+            <img src="portadas/MORTAL%20KOMBAT%20KOMPLETE%20EDITION%20%5BESPA%C3%91OL%20LATINO%5D.jpg" alt="MORTAL KOMBAT KOMPLETE EDITION [ESPAÑOL LATINO]" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <span class="ps3-carrusel-title">MORTAL KOMBAT KOMPLETE EDITION [ESPAÑOL LATINO]</span>
+        </div>
+        <div class="ps3-carrusel-item">
+          <div class="ps3-carrusel-cover">
+            <img src="portadas/eFOOTBALL%202026.jpg" alt="eFOOTBALL 2026" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <span class="ps3-carrusel-title">eFOOTBALL 2026</span>
+        </div>
+        <div class="ps3-carrusel-item">
+          <div class="ps3-carrusel-cover">
+            <img src="portadas/RESIDENT%20EVIL%204%20HD%20%5BESPA%C3%91OL%20LATINO%5D.jpg" alt="RESIDENT EVIL 4 HD [ESPAÑOL LATINO]" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <span class="ps3-carrusel-title">RESIDENT EVIL 4 HD [ESPAÑOL LATINO]</span>
+        </div>
+        <div class="ps3-carrusel-item">
+          <div class="ps3-carrusel-cover">
+            <img src="portadas/THE%20LAST%20OF%20US.jpg" alt="THE LAST OF US" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <span class="ps3-carrusel-title">THE LAST OF US</span>
+        </div>
       </div>
     </div>
 
