@@ -253,6 +253,7 @@
     padding-bottom: 10px;
     margin-bottom: 10px;
     scrollbar-width: thin;
+    scroll-margin-top: 64px;
   }
   @media (min-width: 768px) {
     .ps3-genres {
@@ -293,6 +294,7 @@
     font-size: 16px;
     outline: none;
     margin-bottom: 14px;
+    scroll-margin-top: 112px;
   }
   .ps3-search::placeholder {
     color: #8ba3c7;
@@ -532,7 +534,7 @@
            onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='logo.png';}else{this.style.display='none';}">
       <span class="store-nav-title">LA HOGUERA STORE</span>
     </div>
-    <button type="button" class="top-search-btn" onclick="document.getElementById('ps3SearchInput').focus()" aria-label="Buscar">🔍</button>
+    <button type="button" class="top-search-btn" onclick="irABuscar()" aria-label="Buscar">🔍</button>
   </nav>
 
   <!-- Banner superior -->
@@ -763,7 +765,7 @@
       { nombre: "DARKSIDERS II", short: "", generos: [] },
       { nombre: "DEAD OR ALIVE 5 ULTIMATE", short: "", generos: [] },
       { nombre: "DEAD SPACE", short: "", generos: [] },
-      { nombre: "DEMON'S SOULS", short: "", genero: [] },
+      { nombre: "DEMON'S SOULS", short: "", generos: [] },
       { nombre: "DEMON'S SOULS BEYOND THE FOG [MOD]", short: "https://youtube.com/shorts/VTArFmm2CfQ?si=rNxS6Zoqs0dd2Z0V", generos: [] },
       { nombre: "DESTINY", short: "", gemeros: [] },
       { nombre: "DEVIL MAY CRY HD COLLECTION", short: "", generos: [] },
@@ -882,7 +884,6 @@
       { nombre: "WWE '12", short: "", generos: [] },
       { nombre: "WWE '13", short: "", generos: [] },
       { nombre: "WWE 2K17", short: "", generos: [] },
-     
     ];
 
     let generoActual = "Todos";
@@ -897,6 +898,19 @@
     const modalTitle = document.getElementById("ps3ModalTitle");
     const modalPlayer = document.getElementById("ps3ModalPlayer");
     const modalClose = document.getElementById("ps3ModalClose");
+
+    function irABuscar() {
+      const target = genresBar || searchInput;
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      setTimeout(() => {
+        if (searchInput) {
+          searchInput.focus({ preventScroll: true });
+        }
+        window.scrollBy({ top: 48, behavior: "smooth" });
+      }, 220);
+    }
 
     function normalizarJuego(item) {
       if (typeof item === "string") {
