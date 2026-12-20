@@ -22,6 +22,7 @@
     background-color: #0b1426;
     color: #ffffff;
     padding-bottom: 95px;
+    min-height: 145vh;
   }
 
   /* Barra superior */
@@ -304,13 +305,12 @@
     background: #132646;
   }
 
-  /* Grilla de 2 columnas en celular alineadas */
+  /* Grilla de 2 columnas en celular con tamaño natural */
   .ps3-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-    align-items: stretch;
-    min-height: 520px;
+    align-items: start;
   }
   @media (min-width: 600px) {
     .ps3-grid {
@@ -326,7 +326,6 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    height: 100%;
     cursor: pointer;
     transition: 0.15s;
     user-select: none;
@@ -370,8 +369,6 @@
     padding: 9px 8px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    flex-grow: 1;
     gap: 7px;
     text-align: center;
   }
@@ -410,7 +407,6 @@
     cursor: pointer;
     background: #2563eb;
     color: #ffffff;
-    margin-top: auto;
     transition: 0.15s;
   }
   .ps3-btn-add:hover {
