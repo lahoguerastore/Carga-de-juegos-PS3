@@ -22,7 +22,7 @@
     background-color: #0b1426;
     color: #ffffff;
     padding-bottom: 95px;
-    min-height: 145vh;
+    min-height: 160vh;
   }
 
   /* Barra superior */
@@ -305,7 +305,7 @@
     background: #132646;
   }
 
-  /* Grilla de 2 columnas en celular con tamaño natural */
+  /* Grilla de 2 columnas en celular: tarjetas compactas sin estirarse */
   .ps3-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -416,6 +416,13 @@
     background: #25D366 !important;
     border-color: #25D366 !important;
     color: #000000 !important;
+  }
+
+  /* Fondo liso que rellena debajo de los resultados sin estirar tarjetas */
+  .ps3-fondo-espaciador {
+    width: 100%;
+    background: transparent;
+    pointer-events: none;
   }
 
   /* Ventana modal para YouTube Short */
@@ -687,6 +694,7 @@
     <div class="ps3-genres" id="ps3GenresBar" aria-label="Filtrar por género"></div>
     <input type="text" id="ps3SearchInput" class="ps3-search" placeholder="🔍 Buscar juego en el catálogo PS3 (ej: GTA V, God of War, Mortal Kombat)...">
     <div class="ps3-grid" id="ps3GamesGrid"></div>
+    <div class="ps3-fondo-espaciador" id="ps3FondoEspaciador"></div>
   </main>
 
   <!-- Modal YouTube Short -->
@@ -887,6 +895,7 @@
     const seleccionados = new Set();
     const genresBar = document.getElementById("ps3GenresBar");
     const grid = document.getElementById("ps3GamesGrid");
+    const fondoEspaciador = document.getElementById("ps3FondoEspaciador");
     const searchInput = document.getElementById("ps3SearchInput");
     const countEl = document.getElementById("ps3Count");
     const sendBtn = document.getElementById("ps3SendBtn");
@@ -966,6 +975,19 @@
       return texto.replace(/\b\w/g, l => l.toUpperCase());
     }
 
+    function ajustarEspaciadorFondo(cantidadResultados) {
+      if (!fondoEspaciador) return;
+      if (cantidadResultados === 0) {
+        fondoEspaciador.style.height = "620px";
+      } else if (cantidadResultados <= 2) {
+        fondoEspaciador.style.height = "380px";
+      } else if (cantidadResultados <= 6) {
+        fondoEspaciador.style.height = "220px";
+      } else {
+        fondoEspaciador.style.height = "40px";
+      }
+    }
+
     function renderizar(filtro = "") {
       const texto = filtro.toLowerCase().trim();
       grid.innerHTML = "";
@@ -1020,6 +1042,8 @@
 
         grid.appendChild(card);
       });
+
+      ajustarEspaciadorFondo(filtrados.length);
     }
 
     function actualizarBarra() {
