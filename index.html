@@ -310,6 +310,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
     align-items: stretch;
+    min-height: 520px;
   }
   @media (min-width: 600px) {
     .ps3-grid {
@@ -900,45 +901,18 @@
     const modalClose = document.getElementById("ps3ModalClose");
 
     let anclaScrollY = null;
-    let fijandoScroll = false;
 
     function fijarEncuadreBuscador() {
       if (!searchInput) return;
       const rect = searchInput.getBoundingClientRect();
       anclaScrollY = Math.max(0, window.scrollY + rect.top - 118);
-      fijandoScroll = true;
       window.scrollTo({ top: anclaScrollY, behavior: "instant" });
-      setTimeout(() => { fijandoScroll = false; }, 350);
-    }
-
-    function mantenerAnclaAlEscribir() {
-      if (anclaScrollY === null || document.activeElement !== searchInput) return;
-      fijandoScroll = true;
-      window.scrollTo({ top: anclaScrollY, behavior: "instant" });
-
-      const inicio = performance.now();
-      function revisar() {
-        if (document.activeElement !== searchInput || anclaScrollY === null) {
-          fijandoScroll = false;
-          return;
-        }
-        if (Math.abs(window.scrollY - anclaScrollY) > 2) {
-          window.scrollTo({ top: anclaScrollY, behavior: "instant" });
-        }
-        if (performance.now() - inicio < 350) {
-          requestAnimationFrame(revisar);
-        } else {
-          fijandoScroll = false;
-        }
-      }
-      requestAnimationFrame(revisar);
     }
 
     function irABuscar() {
       if (!searchInput) return;
       fijarEncuadreBuscador();
       searchInput.focus({ preventScroll: true });
-      mantenerAnclaAlEscribir();
     }
 
     function normalizarJuego(item) {
@@ -1061,24 +1035,18 @@
       if (anclaScrollY === null) {
         fijarEncuadreBuscador();
       }
-      mantenerAnclaAlEscribir();
     });
 
     searchInput.addEventListener("input", (e) => {
       renderizar(e.target.value);
-      mantenerAnclaAlEscribir();
+      if (anclaScrollY !== null && window.scrollY < anclaScrollY) {
+        window.scrollTo({ top: anclaScrollY, behavior: "instant" });
+      }
     });
 
     searchInput.addEventListener("blur", () => {
       anclaScrollY = null;
-      fijandoScroll = false;
     });
-
-    window.addEventListener("touchmove", () => {
-      if (!fijandoScroll) {
-        anclaScrollY = null;
-      }
-    }, { passive: true });
 
     sendBtn.addEventListener("click", () => {
       const lista = Array.from(seleccionados).map((nombre, idx) => `${idx + 1}. ${nombre}`).join("\n");
