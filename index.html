@@ -294,7 +294,7 @@
     font-size: 16px;
     outline: none;
     margin-bottom: 14px;
-    scroll-margin-top: 112px;
+    scroll-margin-top: 118px;
   }
   .ps3-search::placeholder {
     color: #8ba3c7;
@@ -900,16 +900,11 @@
     const modalClose = document.getElementById("ps3ModalClose");
 
     function irABuscar() {
-      const target = genresBar || searchInput;
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-      setTimeout(() => {
-        if (searchInput) {
-          searchInput.focus({ preventScroll: true });
-        }
-        window.scrollBy({ top: 48, behavior: "smooth" });
-      }, 220);
+      if (!searchInput) return;
+      const rect = searchInput.getBoundingClientRect();
+      const destinoY = window.scrollY + rect.top - 118;
+      window.scrollTo({ top: Math.max(0, destinoY), behavior: "instant" });
+      searchInput.focus({ preventScroll: true });
     }
 
     function normalizarJuego(item) {
