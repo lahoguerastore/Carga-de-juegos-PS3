@@ -899,12 +899,24 @@
     const modalPlayer = document.getElementById("ps3ModalPlayer");
     const modalClose = document.getElementById("ps3ModalClose");
 
-    function irABuscar() {
+    let anclaScrollY = null;
+
+    function fijarEncuadreBuscador() {
       if (!searchInput) return;
       const rect = searchInput.getBoundingClientRect();
-      const destinoY = window.scrollY + rect.top - 118;
-      window.scrollTo({ top: Math.max(0, destinoY), behavior: "instant" });
+      anclaScrollY = Math.max(0, window.scrollY + rect.top - 118);
+      window.scrollTo({ top: anclaScrollY, behavior: "instant" });
+    }
+
+    function irABuscar() {
+      if (!searchInput) return;
+      fijarEncuadreBuscador();
       searchInput.focus({ preventScroll: true });
+      requestAnimationFrame(() => {
+        if (anclaScrollY !== null) {
+          window.scrollTo({ top: anclaScrollY, behavior: "instant" });
+        }
+      });
     }
 
     function normalizarJuego(item) {
@@ -1023,7 +1035,21 @@
       sendBtn.disabled = seleccionados.size === 0;
     }
 
-    searchInput.addEventListener("input", (e) => renderizar(e.target.value));
+    searchInput.addEventListener("focus", () => {
+      if (anclaScrollY === null) {
+        fijarEncuadreBuscador();
+      }
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      renderizar(e.target.value);
+      if (anclaScrollY !== null) {
+        window.scrollTo({ top: anclaScrollY, behavior: "instant" });
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: anclaScrollY, behavior: "instant" });
+        });
+      }
+    });
 
     sendBtn.addEventListener("click", () => {
       const lista = Array.from(seleccionados).map((nombre, idx) => `${idx + 1}. ${nombre}`).join("\n");
