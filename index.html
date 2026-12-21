@@ -319,6 +319,40 @@
     }
   }
 
+  /* Recuadro cuando no hay resultados */
+  .ps3-empty-box {
+    grid-column: 1 / -1;
+    background: #10203a;
+    border: 1px solid #1e3a66;
+    border-radius: 10px;
+    padding: 26px 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  }
+  .ps3-empty-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: #e6f2ff;
+  }
+  .ps3-empty-btn {
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid #60a5fa;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .ps3-empty-btn:hover {
+    background: #3b82f6;
+  }
+
   .ps3-card {
     background: #10203a;
     border: 2px solid #1e3a66;
@@ -487,6 +521,92 @@
     border: 0;
   }
 
+  /* Modal "Ver lista" */
+  .ps3-list-body {
+    max-height: 46vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-right: 2px;
+  }
+  .ps3-list-empty {
+    text-align: center;
+    color: #8ba3c7;
+    font-size: 14px;
+    padding: 18px 8px;
+  }
+  .ps3-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #0d1a30;
+    border: 1px solid #1e3a66;
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .ps3-list-item-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e6f2ff;
+    line-height: 1.3;
+    word-break: break-word;
+  }
+  .ps3-list-remove {
+    flex-shrink: 0;
+    background: rgba(239, 68, 68, 0.16);
+    border: 1px solid #ef4444;
+    color: #fca5a5;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ps3-list-remove:hover {
+    background: rgba(239, 68, 68, 0.28);
+  }
+  .ps3-chips-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 4px;
+    border-top: 1px solid #1e3a66;
+  }
+  .ps3-chips-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #8ba3c7;
+  }
+  .ps3-chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ps3-chip-btn {
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid #1e3a66;
+    background: #0d1a30;
+    color: #e2ecff;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .ps3-chip-btn.active {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
+  }
+  .ps3-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 4px;
+  }
+
   /* Barra inferior fija de pedido */
   .ps3-cart-bar {
     position: fixed;
@@ -496,11 +616,17 @@
     z-index: 9999;
     background: #2b2f36;
     border-top: 1px solid #3e444e;
-    padding: 10px 14px;
+    padding: 10px 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+  }
+  .ps3-cart-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
   }
   .ps3-cart-count {
     font-size: 14px;
@@ -511,14 +637,60 @@
     color: #60a5fa;
     font-size: 16px;
   }
+  .ps3-btn-clear {
+    background: #10203a;
+    color: #e2ecff;
+    border: 1px solid #3e444e;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ps3-btn-clear:hover:not(:disabled) {
+    border-color: #60a5fa;
+    background: #162b4d;
+  }
+  .ps3-btn-clear:disabled {
+    background: #3a3f48;
+    border-color: #3e444e;
+    color: #8b92a0;
+    cursor: not-allowed;
+  }
+  .ps3-cart-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ps3-btn-list {
+    background: #10203a;
+    color: #ffffff;
+    border: 1px solid #3b82f6;
+    padding: 10px 11px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 12.5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ps3-btn-list:hover:not(:disabled) {
+    background: #162b4d;
+  }
+  .ps3-btn-list:disabled {
+    background: #3a3f48;
+    border-color: #474d57;
+    color: #9aa2b1;
+    cursor: not-allowed;
+  }
   .ps3-btn-send {
     background: #25D366;
     color: #000000;
     border: none;
-    padding: 10px 14px;
+    padding: 10px 13px;
     border-radius: 8px;
     font-weight: bold;
-    font-size: 13px;
+    font-size: 12.5px;
     cursor: pointer;
     white-space: nowrap;
   }
@@ -708,10 +880,34 @@
     </div>
   </div>
 
+  <!-- Modal "Ver lista" -->
+  <div class="ps3-modal-backdrop" id="ps3ListModal">
+    <div class="ps3-modal-box">
+      <div class="ps3-modal-top">
+        <span class="ps3-modal-title" id="ps3ListModalTitle">Juegos seleccionados</span>
+        <button type="button" class="ps3-modal-close" id="ps3ListModalClose">✕ Cerrar</button>
+      </div>
+      <div class="ps3-list-body" id="ps3ListBody"></div>
+      <div class="ps3-chips-section">
+        <span class="ps3-chips-label">Formato / Servicio (opcional):</span>
+        <div class="ps3-chips-row" id="ps3ChipsRow"></div>
+      </div>
+      <div class="ps3-modal-actions">
+        <button type="button" class="ps3-btn-send" id="ps3ModalSendBtn" disabled>Enviar a WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Barra inferior fija -->
   <div class="ps3-cart-bar">
-    <div class="ps3-cart-count">Añadidos: <strong id="ps3Count">0</strong></div>
-    <button type="button" class="ps3-btn-send" id="ps3SendBtn" disabled>Enviar a WhatsApp</button>
+    <div class="ps3-cart-left">
+      <div class="ps3-cart-count">Añadidos: <strong id="ps3Count">0</strong></div>
+      <button type="button" class="ps3-btn-clear" id="ps3ClearBtn" disabled>Limpiar</button>
+    </div>
+    <div class="ps3-cart-right">
+      <button type="button" class="ps3-btn-list" id="ps3ListBtn" disabled>Ver lista</button>
+      <button type="button" class="ps3-btn-send" id="ps3SendBtn" disabled>Enviar a WhatsApp</button>
+    </div>
   </div>
 
   <script>
@@ -727,6 +923,13 @@
       "Lucha / Peleas",
       "Terror / Survival Horror",
       "Mod / Parches"
+    ];
+
+    const OPCIONES_SERVICIO = [
+      "HEN",
+      "CFW",
+      "HDD",
+      "A domicilio"
     ];
 
     const JUEGOS = [
@@ -893,17 +1096,28 @@
 
     let generoActual = "Todos";
     const seleccionados = new Set();
+    const serviciosElegidos = new Set();
+
     const genresBar = document.getElementById("ps3GenresBar");
     const grid = document.getElementById("ps3GamesGrid");
     const fondoEspaciador = document.getElementById("ps3FondoEspaciador");
     const searchInput = document.getElementById("ps3SearchInput");
     const countEl = document.getElementById("ps3Count");
+    const clearBtn = document.getElementById("ps3ClearBtn");
+    const listBtn = document.getElementById("ps3ListBtn");
     const sendBtn = document.getElementById("ps3SendBtn");
 
     const shortModal = document.getElementById("ps3ShortModal");
     const modalTitle = document.getElementById("ps3ModalTitle");
     const modalPlayer = document.getElementById("ps3ModalPlayer");
     const modalClose = document.getElementById("ps3ModalClose");
+
+    const listModal = document.getElementById("ps3ListModal");
+    const listModalTitle = document.getElementById("ps3ListModalTitle");
+    const listModalClose = document.getElementById("ps3ListModalClose");
+    const listBody = document.getElementById("ps3ListBody");
+    const chipsRow = document.getElementById("ps3ChipsRow");
+    const modalSendBtn = document.getElementById("ps3ModalSendBtn");
 
     let anclaScrollY = null;
 
@@ -971,6 +1185,79 @@
       if (e.target === shortModal) cerrarShort();
     });
 
+    function renderizarChipsServicio() {
+      chipsRow.innerHTML = "";
+      OPCIONES_SERVICIO.forEach(opcion => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ps3-chip-btn" + (serviciosElegidos.has(opcion) ? " active" : "");
+        btn.textContent = opcion;
+        btn.onclick = () => {
+          if (serviciosElegidos.has(opcion)) {
+            serviciosElegidos.delete(opcion);
+          } else {
+            serviciosElegidos.add(opcion);
+          }
+          renderizarChipsServicio();
+        };
+        chipsRow.appendChild(btn);
+      });
+    }
+
+    function renderizarListaModal() {
+      listBody.innerHTML = "";
+      const items = Array.from(seleccionados);
+      listModalTitle.textContent = `Juegos seleccionados (${items.length})`;
+      modalSendBtn.disabled = items.length === 0;
+
+      if (items.length === 0) {
+        listBody.innerHTML = `<div class="ps3-list-empty">No tenés juegos añadidos en tu lista.</div>`;
+        return;
+      }
+
+      items.forEach((nombre, idx) => {
+        const row = document.createElement("div");
+        row.className = "ps3-list-item";
+
+        const label = document.createElement("span");
+        label.className = "ps3-list-item-name";
+        label.textContent = `${idx + 1}. ${nombre}`;
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "ps3-list-remove";
+        removeBtn.textContent = "✕";
+        removeBtn.setAttribute("aria-label", `Quitar ${nombre}`);
+        removeBtn.onclick = () => {
+          seleccionados.delete(nombre);
+          actualizarBarra();
+          renderizar(searchInput.value);
+          renderizarListaModal();
+        };
+
+        row.appendChild(label);
+        row.appendChild(removeBtn);
+        listBody.appendChild(row);
+      });
+    }
+
+    function abrirListaModal() {
+      if (seleccionados.size === 0) return;
+      renderizarListaModal();
+      renderizarChipsServicio();
+      listModal.classList.add("open");
+    }
+
+    function cerrarListaModal() {
+      listModal.classList.remove("open");
+    }
+
+    listBtn.addEventListener("click", abrirListaModal);
+    listModalClose.addEventListener("click", cerrarListaModal);
+    listModal.addEventListener("click", (e) => {
+      if (e.target === listModal) cerrarListaModal();
+    });
+
     function capitalizarPalabras(texto) {
       return texto.replace(/\b\w/g, l => l.toUpperCase());
     }
@@ -988,6 +1275,13 @@
       }
     }
 
+    function limpiarBusquedaYVerTodos() {
+      searchInput.value = "";
+      generoActual = "Todos";
+      renderizarGeneros();
+      renderizar("");
+    }
+
     function renderizar(filtro = "") {
       const texto = filtro.toLowerCase().trim();
       grid.innerHTML = "";
@@ -999,6 +1293,19 @@
           const coincideGenero = generoActual === "Todos" || juego.generos.includes(generoActual);
           return coincideTexto && coincideGenero;
         });
+
+      if (filtrados.length === 0) {
+        const emptyBox = document.createElement("div");
+        emptyBox.className = "ps3-empty-box";
+        emptyBox.innerHTML = `
+          <p class="ps3-empty-text">No se encontraron juegos con esa búsqueda o género.</p>
+          <button type="button" class="ps3-empty-btn" id="ps3ResetFilterBtn">Limpiar búsqueda y ver todos</button>
+        `;
+        emptyBox.querySelector("#ps3ResetFilterBtn").onclick = limpiarBusquedaYVerTodos;
+        grid.appendChild(emptyBox);
+        ajustarEspaciadorFondo(0);
+        return;
+      }
 
       filtrados.forEach(juego => {
         const { nombre, short } = juego;
@@ -1047,8 +1354,35 @@
     }
 
     function actualizarBarra() {
-      countEl.textContent = seleccionados.size;
-      sendBtn.disabled = seleccionados.size === 0;
+      const total = seleccionados.size;
+      countEl.textContent = total;
+      clearBtn.disabled = total === 0;
+      listBtn.disabled = total === 0;
+      sendBtn.disabled = total === 0;
+      if (modalSendBtn) {
+        modalSendBtn.disabled = total === 0;
+      }
+    }
+
+    clearBtn.addEventListener("click", () => {
+      if (seleccionados.size === 0) return;
+      seleccionados.clear();
+      actualizarBarra();
+      renderizar(searchInput.value);
+      if (listModal.classList.contains("open")) {
+        renderizarListaModal();
+      }
+    });
+
+    function enviarPedidoWhatsApp() {
+      if (seleccionados.size === 0) return;
+      const lista = Array.from(seleccionados).map((nombre, idx) => `${idx + 1}. ${nombre}`).join("\n");
+      let mensaje = `Hola! Quiero pedir carga de PS3 con estos juegos:\n\n${lista}`;
+      if (serviciosElegidos.size > 0) {
+        mensaje += `\n\nFormato / Servicio: ${Array.from(serviciosElegidos).join(", ")}`;
+      }
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, "_blank");
     }
 
     searchInput.addEventListener("focus", () => {
@@ -1068,15 +1402,12 @@
       anclaScrollY = null;
     });
 
-    sendBtn.addEventListener("click", () => {
-      const lista = Array.from(seleccionados).map((nombre, idx) => `${idx + 1}. ${nombre}`).join("\n");
-      const mensaje = `Hola! Quiero pedir carga de PS3 con estos juegos:\n\n${lista}`;
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
-      window.open(url, "_blank");
-    });
+    sendBtn.addEventListener("click", enviarPedidoWhatsApp);
+    modalSendBtn.addEventListener("click", enviarPedidoWhatsApp);
 
     renderizarGeneros();
     renderizar("");
+    actualizarBarra();
   </script>
 </body>
 </html>
