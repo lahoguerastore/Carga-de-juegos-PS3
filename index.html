@@ -305,12 +305,12 @@
     background: #132646;
   }
 
-  /* Grilla de 2 columnas en celular: tarjetas compactas sin estirarse */
+  /* Grilla de 2 columnas en celular: tarjetas alineadas por fila sin estirarse */
   .ps3-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-    align-items: start;
+    align-items: stretch;
   }
   @media (min-width: 600px) {
     .ps3-grid {
@@ -358,6 +358,7 @@
     border: 2px solid #1e3a66;
     border-radius: 8px;
     overflow: hidden;
+    height: 100%;
     display: flex;
     flex-direction: column;
     cursor: pointer;
@@ -400,6 +401,7 @@
   }
 
   .ps3-card-body {
+    flex: 1;
     padding: 9px 8px;
     display: flex;
     flex-direction: column;
@@ -416,6 +418,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+  .ps3-card-actions {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 7px;
+    width: 100%;
   }
   .ps3-btn-trailer {
     width: 100%;
@@ -1324,8 +1334,10 @@
           </div>
           <div class="ps3-card-body">
             <div class="ps3-card-title">${nombre}</div>
-            ${tieneShort ? `<button type="button" class="ps3-btn-trailer">▶ Short</button>` : ""}
-            <button type="button" class="ps3-btn-add">${estaElegido ? "✓ Añadido" : "+ Añadir"}</button>
+            <div class="ps3-card-actions">
+              ${tieneShort ? `<button type="button" class="ps3-btn-trailer">▶ Short</button>` : ""}
+              <button type="button" class="ps3-btn-add">${estaElegido ? "✓ Añadido" : "+ Añadir"}</button>
+            </div>
           </div>
         `;
 
